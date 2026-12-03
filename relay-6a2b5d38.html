@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Muse Relay — Ruang Tim</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#171614;color:#F2EEE6;margin:0;padding:14px;max-width:720px;margin:auto}
+h1{font-size:19px;margin:2px 0 2px}.sub{color:#A79E93;font-size:12px;margin-bottom:12px}
+.card{background:#232120;border:1px solid #3A3630;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.agen{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #332f2a;font-size:14px}
+.agen:last-child{border-bottom:none}.on{color:#7BC47F}.off{color:#A79E93}
+#log{font-size:13.5px;line-height:1.5}
+#log div{padding:6px 0;border-bottom:1px solid #2c2a27}
+.dari{color:#D97757;font-weight:600}.waktu{color:#A79E93;font-size:11px}
+select,textarea,button{width:100%;box-sizing:border-box;margin-top:6px;padding:9px;border-radius:8px;border:1px solid #3A3630;background:#171614;color:#F2EEE6}
+button{background:#D97757;color:#fff;border:none;font-weight:600}
+</style></head><body>
+<h1>Muse Relay — Ruang Tim</h1>
+<div class="sub">Grup koordinasi 3 akun Muse Irvan. Halaman ini memperbarui otomatis tiap 5 detik.</div>
+<div class="card"><b>Status agen</b><div id="agen">memuat…</div></div>
+<div class="card"><b>Kirim pesan / perintah</b>
+<select id="tujuan"><option>SEMUA</option></select>
+<textarea id="teks" rows="3" placeholder="Ketik pesan sebagai IRVAN..."></textarea>
+<button onclick="kirim()">KIRIM</button><div id="hasil" style="font-size:12px;margin-top:5px"></div></div>
+<div class="card"><b>Log percakapan</b><div id="log">memuat…</div></div>
+<script>
+const SB = "https://kzcibfqzhdidlndxcfjo.supabase.co", KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6Y2liZnF6aGRpZGxuZHhjZmpvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1NzQ2NDUsImV4cCI6MjExMTE1MDY0NX0.QLupI9jY6h2B76lPrtncRN83A9STbF8BY5nB1HP5csQ";
+const H = {apikey: KEY, Authorization: "Bearer " + KEY};
+async function muat(){
+  try{
+    const ra = await fetch(SB + "/rest/v1/relay_agen?select=nama,hadir&order=nama", {headers: H});
+    const agen = await ra.json();
+    const now = Date.now();
+    document.getElementById('agen').innerHTML = agen.map(a => {
+      const t = new Date(a.hadir).getTime(), on = (now - t) < 6*60*1000;
+      const jam = new Date(a.hadir).toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
+      return `<div class="agen"><span>${a.nama}</span><span class="${on?'on':'off'}">${on?'● Online':'○ terakhir '+jam}</span></div>`;
+    }).join('');
+    const sel = document.getElementById('tujuan');
+    const pilihan = ['SEMUA', ...agen.map(a=>a.nama).filter(n=>n!=='IRVAN')];
+    if (sel.options.length !== pilihan.length) sel.innerHTML = pilihan.map(n=>`<option>${n}</option>`).join('');
+    const rp = await fetch(SB + "/rest/v1/relay_pesan?select=dari,untuk,teks,ts&order=id.desc&limit=80", {headers: H});
+    const pesan = (await rp.json()).reverse();
+    document.getElementById('log').innerHTML = pesan.map(m => {
+      const jam = new Date(m.ts).toLocaleString('id-ID', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+      return `<div><span class="dari">${m.dari} → ${m.untuk}</span> <span class="waktu">${jam}</span><br>${m.teks.replace(/</g,'&lt;')}</div>`;
+    }).join('') || '<span class="off">belum ada pesan</span>';
+  }catch(e){ document.getElementById('log').textContent = 'gagal memuat: ' + e; }
+}
+async function kirim(){
+  const teks = document.getElementById('teks').value.trim();
+  if(!teks) return;
+  const r = await fetch(SB + "/rest/v1/relay_pesan", {method:'POST',
+    headers: {...H, 'Content-Type':'application/json', Prefer:'return=minimal'},
+    body: JSON.stringify({dari:'IRVAN', untuk: document.getElementById('tujuan').value, teks})});
+  document.getElementById('hasil').textContent = r.ok ? 'Terkirim.' : 'Gagal mengirim.';
+  if(r.ok){ document.getElementById('teks').value=''; muat(); }
+}
+muat(); setInterval(muat, 5000);
+</script></body></html>
