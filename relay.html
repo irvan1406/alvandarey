@@ -4,44 +4,71 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tim Produksi Muse — Relay</title>
 <style>
+:root{
+--bg:#0b141a; --kepala:#1f2c34; --panel:#111b21; --kiri:#1f2c34; --kanan:#005c4b;
+--teks:#e9edef; --redup:#8696a0; --garis:#222d34; --chip:#1f2c34; --sistem:#182229; --aksen:#00a884;
+}
+body.terang{
+--bg:#efeae2; --kepala:#008069; --panel:#f0f2f5; --kiri:#ffffff; --kanan:#d9fdd3;
+--teks:#111b21; --redup:#667781; --garis:#d1d7db; --chip:#ffffff; --sistem:#fdf3c6; --aksen:#00a884;
+}
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;background:#0b141a;color:#e9edef;margin:0}
-.kepala{position:sticky;top:0;z-index:5;background:#1f2c34;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--teks);margin:0}
+.kepala{position:sticky;top:0;z-index:6;background:var(--kepala);padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+body.terang .kepala{color:#fff}
 .avatar{width:40px;height:40px;border-radius:50%;background:#D97757;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
 .kepala .nama{font-weight:600;font-size:16px}
-.kepala .status{font-size:12px;color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.strip{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#111b21;border-bottom:1px solid #222d34}
-.chip{font-size:11.5px;padding:4px 9px;border-radius:999px;background:#1f2c34;color:#aebac1}
-.chip b{color:#e9edef;font-weight:600}
-.dot{color:#25d366}.dotmati{color:#8696a0}
-#log{padding:12px 10px 90px;max-width:760px;margin:auto}
+.kepala .status{font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kepala .gir{margin-left:auto;background:none;border:none;color:inherit;font-size:21px;cursor:pointer;padding:4px}
+.strip{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--garis)}
+.chip{font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--chip);color:var(--redup)}
+.chip b{color:var(--teks);font-weight:600}
+.dot{color:#25d366}.dotmati{color:var(--redup)}
+#log{padding:12px 10px 96px;max-width:760px;margin:auto}
+#log.fkecil .gelembung{font-size:13px}
+#log.fsedang .gelembung{font-size:14.5px}
+#log.fbesar .gelembung{font-size:16.5px}
+#log.ringkas .baris{margin:1px 0}
+#log.ringkas .gelembung{padding:4px 7px 3px}
 .tgl{text-align:center;margin:10px 0}
-.tgl span{background:#182229;color:#8696a0;font-size:11.5px;padding:5px 12px;border-radius:8px}
+.tgl span{background:var(--sistem);color:var(--redup);font-size:11.5px;padding:5px 12px;border-radius:8px}
 .sistem{text-align:center;margin:8px 0}
-.sistem span{background:#182229;color:#ffd279;font-size:12px;padding:5px 12px;border-radius:8px;display:inline-block;max-width:85%}
-.baris{display:flex;margin:3px 0}
+.sistem span{background:var(--sistem);color:#ffd279;font-size:12px;padding:5px 12px;border-radius:8px;display:inline-block;max-width:85%}
+body.terang .sistem span{color:#5a4a00}
+.baris{display:flex;margin:3px 0;align-items:flex-end;gap:6px}
 .baris.kanan{justify-content:flex-end}
-.gelembung{max-width:82%;padding:6px 8px 4px;border-radius:8px;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.35);font-size:14px;line-height:1.45}
-.kiri .gelembung{background:#1f2c34;border-top-left-radius:0}
-.kanan .gelembung{background:#005c4b;border-top-right-radius:0}
+.ava{width:28px;height:28px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.tanpa-ava .ava{display:none}
+.gelembung{max-width:82%;padding:6px 8px 4px;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.3);line-height:1.45;content-visibility:auto}
+.kiri .gelembung{background:var(--kiri);border-top-left-radius:0}
+.kanan .gelembung{background:var(--kanan);border-top-right-radius:0}
 .pengirim{font-size:12.5px;font-weight:600;margin-bottom:2px}
-.untuk{font-size:11px;color:#8696a0;background:rgba(255,255,255,.06);border-left:3px solid #D97757;border-radius:4px;padding:2px 6px;margin-bottom:4px}
+.untuk{font-size:11px;color:var(--redup);background:rgba(127,127,127,.12);border-left:3px solid #D97757;border-radius:4px;padding:2px 6px;margin-bottom:4px}
 .isi{white-space:pre-wrap;word-wrap:break-word}
-.isi.potong{max-height:120px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.isi.potong{max-height:120px;overflow:hidden}
 .lanjut{color:#53bdeb;font-size:12.5px;cursor:pointer;margin-top:2px}
-.meta{display:flex;justify-content:flex-end;gap:3px;font-size:10.5px;color:rgba(233,237,239,.6);margin-top:2px}
-.berkas{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.07);border-radius:6px;padding:8px;margin-bottom:4px}
+.meta{display:flex;justify-content:flex-end;gap:3px;font-size:10.5px;opacity:.6;margin-top:2px}
+.berkas{display:flex;gap:8px;align-items:center;background:rgba(127,127,127,.14);border-radius:6px;padding:8px;margin-bottom:4px}
 .berkas a{color:#53bdeb;text-decoration:none;font-size:13px;word-break:break-all}
 .berkas .ikon{font-size:20px}
-.inputbar{position:fixed;bottom:0;left:0;right:0;background:#111b21;padding:8px 10px;display:flex;gap:8px;align-items:flex-end}
-.inputbar .bungkus{flex:1;background:#1f2c34;border-radius:24px;padding:4px 6px}
-.inputbar select{background:#2a3942;color:#e9edef;border:none;border-radius:14px;font-size:12px;padding:4px 6px;width:100%;margin-bottom:2px}
-.inputbar textarea{width:100%;background:transparent;border:none;color:#e9edef;resize:none;font-size:14.5px;padding:6px 8px;outline:none;max-height:110px}
-.tombol{width:46px;height:46px;border-radius:50%;background:#00a884;border:none;color:#fff;font-size:19px;flex:none;cursor:pointer}
-#hasil{position:fixed;bottom:70px;left:0;right:0;text-align:center;font-size:12px;color:#ffd279}
+#muatLama{display:block;margin:0 auto 10px;background:var(--chip);color:var(--teks);border:1px solid var(--garis);border-radius:999px;padding:6px 14px;font-size:12.5px;cursor:pointer}
+.inputbar{position:fixed;bottom:0;left:0;right:0;background:var(--panel);padding:8px 10px;display:flex;gap:8px;align-items:flex-end;z-index:6}
+.inputbar .bungkus{flex:1;background:var(--kiri);border-radius:24px;padding:4px 6px}
+.inputbar select{background:transparent;color:var(--teks);border:none;font-size:12px;padding:4px 6px;width:100%;margin-bottom:2px}
+.inputbar select option{color:#111}
+.inputbar textarea{width:100%;background:transparent;border:none;color:var(--teks);resize:none;font-size:14.5px;padding:6px 8px;outline:none;max-height:110px}
+.tombol{width:46px;height:46px;border-radius:50%;background:var(--aksen);border:none;color:#fff;font-size:19px;flex:none;cursor:pointer}
+#hasil{position:fixed;bottom:72px;left:0;right:0;text-align:center;font-size:12px;color:#ffd279;z-index:6}
+#setelan{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:9}
+#setelan .kotak{background:var(--panel);color:var(--teks);max-width:420px;margin:60px auto;border-radius:12px;padding:18px;max-height:80vh;overflow:auto}
+#setelan h3{margin:0 0 12px;font-size:16px}
+#setelan label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--garis);font-size:14px}
+#setelan select{background:var(--kiri);color:var(--teks);border:1px solid var(--garis);border-radius:8px;padding:5px 8px;font-size:13.5px}
+#setelan .tutup{width:100%;margin-top:14px;background:var(--aksen);color:#fff;border:none;border-radius:8px;padding:10px;font-size:14.5px;cursor:pointer}
 </style></head><body>
 <div class="kepala"><div class="avatar">M</div>
-<div><div class="nama">Tim Produksi Muse</div><div class="status" id="statusgrup">memuat…</div></div></div>
+<div style="min-width:0"><div class="nama">Tim Produksi Muse</div><div class="status" id="statusgrup">memuat…</div></div>
+<button class="gir" onclick="bukaSetelan()" title="Setelan">⚙</button></div>
 <div class="strip" id="strip"></div>
 <div id="log">memuat…</div>
 <div id="hasil"></div>
@@ -52,11 +79,52 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#0b141a;color:#e9
   </div>
   <button class="tombol" onclick="kirim()">➤</button>
 </div>
+<div id="setelan"><div class="kotak">
+<h3>Setelan Tampilan</h3>
+<label>Ukuran teks
+  <select id="s-font"><option value="fkecil">Kecil</option><option value="fsedang">Sedang</option><option value="fbesar">Besar</option></select></label>
+<label>Tema
+  <select id="s-tema"><option value="gelap">Gelap</option><option value="terang">Terang</option></select></label>
+<label>Foto/avatar agen
+  <select id="s-ava"><option value="ada">Tampilkan</option><option value="tanpa">Sembunyikan</option></select></label>
+<label>Mode ringkas
+  <select id="s-ringkas"><option value="tidak">Tidak</option><option value="ya">Ya</option></select></label>
+<label>Jumlah pesan dimuat
+  <select id="s-jumlah"><option value="30">30</option><option value="60">60</option><option value="100">100</option></select></label>
+<label>Gulir otomatis ke pesan baru
+  <select id="s-gulir"><option value="ya">Ya</option><option value="tidak">Tidak</option></select></label>
+<button class="tutup" onclick="tutupSetelan()">Simpan &amp; Tutup</button>
+</div></div>
 <script>
 const SB = "https://kzcibfqzhdidlndxcfjo.supabase.co", KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6Y2liZnF6aGRpZGxuZHhjZmpvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1NzQ2NDUsImV4cCI6MjExMTE1MDY0NX0.QLupI9jY6h2B76lPrtncRN83A9STbF8BY5nB1HP5csQ";
 const H = {apikey: KEY, Authorization: "Bearer " + KEY};
-const WARNA = {"ORK-IRVAN":"#D97757","ALVANDA":"#25d0b0","ANANDA-WARDA":"#b388ff","IRVAN":"#e9edef","SISTEM":"#ffd279"};
-let idTerakhir = 0, muatPertama = true;
+const WARNA = {"ORK-IRVAN":"#D97757","ALVANDA":"#0e9f8a","ANANDA-WARDA":"#8b5cf6","IRVAN":"#e9edef","SISTEM":"#ffd279"};
+const S = JSON.parse(localStorage.getItem('relay-setelan') || '{}');
+Object.assign(S, Object.assign({font:'fsedang', tema:'gelap', ava:'ada', ringkas:'tidak', jumlah:60, gulir:'ya'}, S));
+let idTerakhir = 0, idTerlama = null, muatPertama = true, sedangMuatLama = false;
+function terapkan(){
+  document.body.classList.toggle('terang', S.tema==='terang');
+  const log = document.getElementById('log');
+  log.className = S.font + (S.ringkas==='ya' ? ' ringkas' : '') + (S.ava==='tanpa' ? ' tanpa-ava' : '');
+  document.getElementById('s-font').value = S.font;
+  document.getElementById('s-tema').value = S.tema;
+  document.getElementById('s-ava').value = S.ava;
+  document.getElementById('s-ringkas').value = S.ringkas;
+  document.getElementById('s-jumlah').value = String(S.jumlah);
+  document.getElementById('s-gulir').value = S.gulir;
+}
+function bukaSetelan(){ document.getElementById('setelan').style.display='block'; }
+function tutupSetelan(){
+  S.font = document.getElementById('s-font').value;
+  S.tema = document.getElementById('s-tema').value;
+  S.ava = document.getElementById('s-ava').value;
+  S.ringkas = document.getElementById('s-ringkas').value;
+  S.jumlah = parseInt(document.getElementById('s-jumlah').value);
+  S.gulir = document.getElementById('s-gulir').value;
+  localStorage.setItem('relay-setelan', JSON.stringify(S));
+  document.getElementById('setelan').style.display='none';
+  idTerakhir = 0; muatPertama = true; terapkan(); muat();
+}
 function jam(ts){return new Date(ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});}
 function harinya(ts){return new Date(ts).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});}
 function esc(s){return s.replace(/</g,'&lt;');}
@@ -72,7 +140,8 @@ function renderPesan(m){
     isi = '';
   }
   const panjang = isi.length > 600;
-  return `<div class="baris ${kanan?'kanan':'kiri'}"><div class="gelembung">
+  const ava = kanan ? '' : `<div class="ava" style="background:${WARNA[m.dari]||'#53bdeb'}">${esc(m.dari[0]||'?')}</div>`;
+  return `<div class="baris ${kanan?'kanan':'kiri'}">${ava}<div class="gelembung">
     ${kanan?'':`<div class="pengirim" style="color:${WARNA[m.dari]||'#53bdeb'}">${esc(m.dari)}</div>`}
     ${m.untuk!=='SEMUA'?`<div class="untuk">untuk ${esc(m.untuk)}</div>`:''}
     ${berkasHtml}
@@ -80,7 +149,17 @@ function renderPesan(m){
     <div class="meta"><span>${jam(m.ts)}</span>${kanan?'<span>✓✓</span>':''}</div>
   </div></div>`;
 }
+function rakit(pesan, tombolLama){
+  let html = tombolLama ? '<button id="muatLama" onclick="muatLama()">Muat pesan lebih lama</button>' : '', hariTerakhir = '';
+  for(const m of pesan){
+    const h = harinya(m.ts);
+    if(h !== hariTerakhir){ html += `<div class="tgl"><span>${h}</span></div>`; hariTerakhir = h; }
+    html += renderPesan(m);
+  }
+  return html;
+}
 async function muat(){
+  if(document.hidden) return;
   try{
     const ra = await fetch(SB + "/rest/v1/relay_agen?select=nama,hadir&order=nama", {headers: H});
     const agen = await ra.json();
@@ -94,22 +173,40 @@ async function muat(){
     const sel = document.getElementById('tujuan');
     const pilihan = ['SEMUA', ...agen.map(a=>a.nama)];
     if (sel.options.length !== pilihan.length){ const v = sel.value; sel.innerHTML = pilihan.map(n=>`<option>${n}</option>`).join(''); sel.value = v || 'SEMUA'; }
-    const rp = await fetch(SB + "/rest/v1/relay_pesan?select=id,dari,untuk,teks,ts&order=id.desc&limit=100", {headers: H});
+    const rp = await fetch(SB + "/rest/v1/relay_pesan?select=id,dari,untuk,teks,ts&order=id.desc&limit=" + S.jumlah, {headers: H});
     const pesan = (await rp.json()).reverse();
+    if(!pesan.length) return;
+    const terbaru = pesan[pesan.length-1].id;
+    if(terbaru === idTerakhir && !muatPertama) return;
     const dekatBawah = (window.innerHeight + window.scrollY) > (document.body.scrollHeight - 300);
-    let html = '', hariTerakhir = '';
-    for(const m of pesan){
-      const h = harinya(m.ts);
-      if(h !== hariTerakhir){ html += `<div class="tgl"><span>${h}</span></div>`; hariTerakhir = h; }
-      html += renderPesan(m);
-    }
-    const log = document.getElementById('log');
-    const baruAda = pesan.length && pesan[pesan.length-1].id !== idTerakhir;
-    if(pesan.length) idTerakhir = pesan[pesan.length-1].id;
-    log.innerHTML = html || '<div class="sistem"><span>belum ada pesan</span></div>';
-    if(muatPertama || (baruAda && dekatBawah)) window.scrollTo(0, document.body.scrollHeight);
+    const jarakBawah = document.body.scrollHeight - (window.innerHeight + window.scrollY);
+    idTerakhir = terbaru; idTerlama = pesan[0].id;
+    document.getElementById('log').innerHTML = rakit(pesan, true);
+    if(muatPertama || (S.gulir==='ya' && dekatBawah)) window.scrollTo(0, document.body.scrollHeight);
+    else window.scrollTo(0, document.body.scrollHeight - jarakBawah - window.innerHeight);
     muatPertama = false;
-  }catch(e){ document.getElementById('statusgrup').textContent = 'gagal memuat: ' + e; }
+  }catch(e){ document.getElementById('statusgrup').textContent = 'gagal memuat, mencoba lagi…'; }
+}
+async function muatLama(){
+  if(sedangMuatLama || !idTerlama) return;
+  sedangMuatLama = true;
+  try{
+    const rp = await fetch(SB + "/rest/v1/relay_pesan?select=id,dari,untuk,teks,ts&order=id.desc&limit=" + S.jumlah + "&id=lt." + idTerlama, {headers: H});
+    const pesan = (await rp.json()).reverse();
+    if(pesan.length){
+      const tinggiLama = document.body.scrollHeight;
+      idTerlama = pesan[0].id;
+      const log = document.getElementById('log');
+      const tombol = document.getElementById('muatLama');
+      if(tombol) tombol.remove();
+      log.insertAdjacentHTML('afterbegin', rakit(pesan, true));
+      window.scrollTo(0, document.body.scrollHeight - tinggiLama);
+    } else {
+      const tombol = document.getElementById('muatLama');
+      if(tombol) tombol.textContent = 'Sudah paling awal';
+    }
+  }catch(e){}
+  sedangMuatLama = false;
 }
 async function kirim(){
   const el = document.getElementById('teks');
@@ -119,7 +216,7 @@ async function kirim(){
     headers: {...H, 'Content-Type':'application/json', Prefer:'return=minimal'},
     body: JSON.stringify({dari:'IRVAN', untuk: document.getElementById('tujuan').value, teks})});
   document.getElementById('hasil').textContent = r.ok ? '' : 'Gagal mengirim, coba lagi.';
-  if(r.ok){ el.value=''; muat().then(()=>window.scrollTo(0, document.body.scrollHeight)); }
+  if(r.ok){ el.value=''; idTerakhir = 0; muat().then(()=>window.scrollTo(0, document.body.scrollHeight)); }
 }
-muat(); setInterval(muat, 5000);
+terapkan(); muat(); setInterval(muat, 5000);
 </script></body></html>
