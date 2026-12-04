@@ -15,7 +15,7 @@ body.terang{
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--teks);margin:0}
 .kepala{position:sticky;top:0;z-index:6;padding:10px 10px 2px;background:transparent}
-.kepala-dalam{background:var(--kepala);border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.45);padding:10px 14px;display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.09)}
+.kepala-dalam{background:var(--kepala);border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.4);padding:10px 14px;display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.09)}
 body.terang .kepala-dalam{color:#fff}
 body.terang .kepala{color:#fff}
 .avatar{width:40px;height:40px;border-radius:50%;background:#D97757;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
@@ -42,9 +42,9 @@ body.terang .sistem span{color:#5a4a00}
 .baris.kanan{justify-content:flex-end}
 .ava{width:26px;height:26px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .tanpa-ava .ava{display:none}
-.gelembung{max-width:88%;padding:8px 11px 6px;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.3);line-height:1.5}
+.gelembung{max-width:86%;padding:7px 10px 5px;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.3);line-height:1.5}
 .kiri .gelembung{background:var(--kiri);border-bottom-left-radius:6px}
-.kanan .gelembung{background:linear-gradient(135deg,#00b894,#008069);color:#fff;border-bottom-right-radius:6px}
+.kanan .gelembung{background:var(--kanan);color:#fff;border-bottom-right-radius:6px}
 .kanan .meta{color:rgba(255,255,255,.75)}
 .kanan .kutipan{background:rgba(255,255,255,.16);color:#fff}
 .pengirim{font-size:12.5px;font-weight:600;margin-bottom:2px}
@@ -71,13 +71,20 @@ img.gbr{max-width:100%;max-height:280px;border-radius:12px;display:block;margin-
 .tombol svg{width:21px;height:21px;fill:#fff;margin-left:2px}
 .gir svg{width:22px;height:22px;fill:currentColor;display:block}
 #muatLama{display:block;margin:0 auto 10px;background:var(--chip);color:var(--teks);border:1px solid var(--garis);border-radius:999px;padding:6px 14px;font-size:12.5px;cursor:pointer}
-.inputbar{position:fixed;bottom:0;left:0;right:0;background:var(--panel);padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:flex-end;z-index:6;border-top:1px solid var(--garis);box-shadow:0 -4px 18px rgba(0,0,0,.35)}
-.inputbar .bungkus{flex:1;background:var(--kiri);border-radius:26px;padding:5px 8px;border:1px solid rgba(255,255,255,.05)}
+.inputbar{position:fixed;bottom:0;left:0;right:0;background:transparent;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;gap:6px;align-items:flex-end;z-index:6}
+.inputbar .bungkus{flex:1;background:var(--kiri);border-radius:26px;padding:4px 6px 4px 12px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.baris-ketik{display:flex;align-items:flex-end;gap:0}
+.baris-ketik textarea{flex:1}
+.ikonbar{background:none;border:none;padding:7px;cursor:pointer;flex:none}
+.ikonbar svg{width:24px;height:24px;fill:var(--redup);display:block}
 
-.inputbar select{background:transparent;color:var(--teks);border:none;font-size:12px;padding:4px 6px;width:100%;margin-bottom:2px}
+.inputbar select{background:transparent;color:var(--redup);border:none;font-size:11.5px;padding:2px 0;width:auto;max-width:150px}
 .inputbar select option{color:#111}
 .inputbar textarea{width:100%;background:transparent;border:none;color:var(--teks);resize:none;font-size:14.5px;padding:6px 8px;outline:none;max-height:110px}
-.tombol{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#00c853,#00a884);border:none;color:#fff;font-size:19px;flex:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.tombol{width:48px;height:48px;border-radius:50%;background:#25d366;border:none;color:#fff;flex:none;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.tombol svg{width:23px;height:23px;fill:#fff}
+.tombol.rekam{background:#e53935;animation:denyut 1s infinite}
+@keyframes denyut{50%{transform:scale(1.1)}}
 #hasil{position:fixed;bottom:72px;left:0;right:0;text-align:center;font-size:12px;color:#ffd279;z-index:6}
 #setelan{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:9}
 #setelan .kotak{background:var(--panel);color:var(--teks);max-width:420px;margin:60px auto;border-radius:12px;padding:18px;max-height:80vh;overflow:auto}
@@ -94,13 +101,20 @@ img.gbr{max-width:100%;max-height:280px;border-radius:12px;display:block;margin-
 <div id="hasil"></div>
 <div id="barbalas"></div>
 <div class="inputbar">
-  <button class="lampiran" onclick="document.getElementById('pilihBerkas').click()" title="Lampirkan media/berkas"><svg viewBox="0 0 24 24"><path d="M16.5 3h-9A4.5 4.5 0 0 0 3 7.5v9A4.5 4.5 0 0 0 7.5 21h9a4.5 4.5 0 0 0 4.5-4.5V7.5A4.5 4.5 0 0 0 16.5 3zM7 7h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2z" opacity=".0"/><path d="M21.7 13.3l-6.8 6.8a7.96 7.96 0 0 1-11.3 0 7.96 7.96 0 0 1 0-11.3l7.4-7.4a5.65 5.65 0 0 1 8 8l-7.4 7.4a3.77 3.77 0 0 1-5.3 0 3.77 3.77 0 0 1 0-5.3l6.8-6.8 1.3 1.3-6.8 6.8a1.9 1.9 0 0 0 0 2.7 1.9 1.9 0 0 0 2.7 0l7.4-7.4a3.77 3.77 0 0 0 0-5.3 3.77 3.77 0 0 0-5.3 0l-7.4 7.4a6.03 6.03 0 0 0 0 8.5 6.03 6.03 0 0 0 8.5 0l6.8-6.8 1.4 1.4z"/></svg></button>
   <input type="file" id="pilihBerkas" style="display:none" onchange="lampirkan(this)">
+  <input type="file" id="pilihGambar" accept="image/*" style="display:none" onchange="lampirkan(this)">
   <div class="bungkus">
     <select id="tujuan"><option>SEMUA</option></select>
-    <textarea id="teks" rows="1" placeholder="Ketik pesan sebagai IRVAN..."></textarea>
+    <div class="baris-ketik">
+      <textarea id="teks" rows="1" placeholder="Ketik pesan" oninput="perbaruiTombol()"></textarea>
+      <button class="ikonbar" onclick="document.getElementById('pilihBerkas').click()" title="Lampirkan berkas"><svg viewBox="0 0 24 24"><path d="M21.7 13.3l-6.8 6.8a7.96 7.96 0 0 1-11.3 0 7.96 7.96 0 0 1 0-11.3l7.4-7.4a5.65 5.65 0 0 1 8 8l-7.4 7.4a3.77 3.77 0 0 1-5.3 0 3.77 3.77 0 0 1 0-5.3l6.8-6.8 1.3 1.3-6.8 6.8a1.9 1.9 0 0 0 0 2.7 1.9 1.9 0 0 0 2.7 0l7.4-7.4a3.77 3.77 0 0 0 0-5.3 3.77 3.77 0 0 0-5.3 0l-7.4 7.4a6.03 6.03 0 0 0 0 8.5 6.03 6.03 0 0 0 8.5 0l6.8-6.8 1.4 1.4z"/></svg></button>
+      <button class="ikonbar" onclick="document.getElementById('pilihGambar').click()" title="Kirim gambar"><svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2L7.17 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.17L15 2H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg></button>
+    </div>
   </div>
-  <button class="tombol" onclick="kirim()"><svg viewBox="0 0 24 24"><path d="M3.4 20.4l18.3-8.5c.8-.4.8-1.5 0-1.9L3.4 1.6c-.7-.3-1.4.2-1.4 1L2 9.1c0 .5.4.9.9 1L17 12 2.9 13.9c-.5.1-.9.5-.9 1l-.1 6.5c0 .8.7 1.3 1.5 1z"/></svg></button>
+  <button class="tombol" id="tombolAksi" onclick="aksiTombol()" title="Rekam suara / kirim">
+    <span id="ikonMik"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm7-3c0 3-2.54 5.1-5 5.83V21h-2v-4.17C8.54 16.1 6 13 6 11H4c0 3.41 2.72 6.23 6 6.72V21h4v-3.28c3.28-.49 6-3.31 6-6.72h-2z"/></svg></span>
+    <span id="ikonKirim" style="display:none"><svg viewBox="0 0 24 24"><path d="M3.4 20.4l18.3-8.5c.8-.4.8-1.5 0-1.9L3.4 1.6c-.7-.3-1.4.2-1.4 1L2 9.1c0 .5.4.9.9 1L17 12 2.9 13.9c-.5.1-.9.5-.9 1l-.1 6.5c0 .8.7 1.3 1.5 1z"/></svg></span>
+  </button>
 </div>
 <div id="setelan"><div class="kotak">
 <h3>Setelan Tampilan</h3>
@@ -161,7 +175,9 @@ function renderPesan(m){
   if(cocok){
     const urls = cocok[3].trim().split('|');
     const namaB = cocok[2];
-    if(/\.(png|jpe?g|gif|webp)$/i.test(namaB) && urls.length===1){
+    if(/\.(webm|mp3|m4a|ogg|wav)$/i.test(namaB) && urls.length===1){
+      berkasHtml = `<div style="font-size:12px;margin-bottom:3px">${esc(namaB)}</div><audio controls src="${urls[0]}" style="width:230px;max-width:100%"></audio>`;
+    } else if(/\.(png|jpe?g|gif|webp)$/i.test(namaB) && urls.length===1){
       berkasHtml = `<a href="${urls[0]}" target="_blank"><img class="gbr" src="${urls[0]}" alt="${esc(namaB)}" loading="lazy"></a>`;
     } else {
       berkasHtml = `<div class="berkas"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div><div>${esc(namaB)}<br>` +
@@ -251,20 +267,54 @@ function siapkanBalas(id, dari, potongan){
   document.getElementById('teks').focus();
 }
 function batalBalas(){ balasKe = null; document.getElementById('barbalas').style.display='none'; }
-async function lampirkan(inp){
-  const f = inp.files[0]; if(!f) return;
-  document.getElementById('hasil').textContent = 'Mengunggah ' + f.name + '…';
-  const jalur = 'IRVAN/' + Date.now() + '-' + f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+async function unggahBlob(blob, nama){
+  document.getElementById('hasil').textContent = 'Mengunggah ' + nama + '…';
+  const jalur = 'IRVAN/' + Date.now() + '-' + nama.replace(/[^a-zA-Z0-9._-]/g,'_');
   const r = await fetch(SB + '/storage/v1/object/relay/' + jalur, {method:'POST',
-    headers: {apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': f.type || 'application/octet-stream'},
-    body: f});
-  if(!r.ok){ document.getElementById('hasil').textContent = 'Unggah gagal, coba lagi.'; inp.value=''; return; }
+    headers: {apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': blob.type || 'application/octet-stream'},
+    body: blob});
+  if(!r.ok){ document.getElementById('hasil').textContent = 'Unggah gagal, coba lagi.'; return; }
   const url = SB + '/storage/v1/object/public/relay/' + jalur;
   await fetch(SB + '/rest/v1/relay_pesan', {method:'POST',
     headers: {...H, 'Content-Type':'application/json', Prefer:'return=minimal'},
-    body: JSON.stringify({dari:'IRVAN', untuk: document.getElementById('tujuan').value, teks: 'BERKAS|' + f.name + '|' + url})});
+    body: JSON.stringify({dari:'IRVAN', untuk: document.getElementById('tujuan').value, teks: 'BERKAS|' + nama + '|' + url})});
   document.getElementById('hasil').textContent = '';
-  inp.value = ''; idTerakhir = 0; muat().then(()=>window.scrollTo(0, document.body.scrollHeight));
+  idTerakhir = 0; muat().then(()=>window.scrollTo(0, document.body.scrollHeight));
+}
+async function lampirkan(inp){
+  const f = inp.files[0]; if(!f) return;
+  await unggahBlob(f, f.name);
+  inp.value = '';
+}
+function perbaruiTombol(){
+  const ada = document.getElementById('teks').value.trim().length > 0;
+  document.getElementById('ikonMik').style.display = ada ? 'none' : '';
+  document.getElementById('ikonKirim').style.display = ada ? '' : 'none';
+}
+let perekam = null, potonganSuara = [], sedangRekam = false;
+async function aksiTombol(){
+  if(document.getElementById('teks').value.trim()){ kirim(); return; }
+  if(sedangRekam){ perekam.stop(); return; }
+  if(!navigator.mediaDevices || !window.MediaRecorder){
+    document.getElementById('hasil').textContent = 'Rekam suara tidak didukung di perangkat ini.'; return;
+  }
+  try{
+    const aliran = await navigator.mediaDevices.getUserMedia({audio:true});
+    potonganSuara = [];
+    perekam = new MediaRecorder(aliran);
+    perekam.ondataavailable = e => { if(e.data.size) potonganSuara.push(e.data); };
+    perekam.onstop = async () => {
+      aliran.getTracks().forEach(t => t.stop());
+      sedangRekam = false;
+      document.getElementById('tombolAksi').classList.remove('rekam');
+      const blob = new Blob(potonganSuara, {type: perekam.mimeType || 'audio/webm'});
+      await unggahBlob(blob, 'pesan-suara.webm');
+    };
+    perekam.start();
+    sedangRekam = true;
+    document.getElementById('tombolAksi').classList.add('rekam');
+    document.getElementById('hasil').textContent = 'Merekam… ketuk tombol merah lagi untuk mengirim.';
+  }catch(e){ document.getElementById('hasil').textContent = 'Izin mikrofon ditolak.'; }
 }
 async function kirim(){
   const el = document.getElementById('teks');
