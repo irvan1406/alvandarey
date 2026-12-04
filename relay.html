@@ -14,7 +14,8 @@ body.terang{
 }
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--teks);margin:0}
-.kepala{position:sticky;top:0;z-index:6;background:var(--kepala);padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.kepala{position:sticky;top:0;z-index:6;padding:10px 10px 2px;background:transparent}
+.kepala-dalam{background:var(--kepala);border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.5);padding:10px 14px;display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.07)}
 body.terang .kepala{color:#fff}
 .avatar{width:40px;height:40px;border-radius:50%;background:#D97757;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
 .kepala .nama{font-weight:600;font-size:16px}
@@ -66,9 +67,9 @@ body.terang .sistem span{color:#5a4a00}
 #setelan select{background:var(--kiri);color:var(--teks);border:1px solid var(--garis);border-radius:8px;padding:5px 8px;font-size:13.5px}
 #setelan .tutup{width:100%;margin-top:14px;background:var(--aksen);color:#fff;border:none;border-radius:8px;padding:10px;font-size:14.5px;cursor:pointer}
 </style></head><body>
-<div class="kepala"><div class="avatar">M</div>
+<div class="kepala"><div class="kepala-dalam"><div class="avatar">M</div>
 <div style="min-width:0"><div class="nama">Tim Produksi Muse</div><div class="status" id="statusgrup">memuat…</div></div>
-<button class="gir" onclick="bukaSetelan()" title="Setelan">⚙</button></div>
+<button class="gir" onclick="bukaSetelan()" title="Setelan">⚙</button></div></div>
 <div class="strip" id="strip"></div>
 <div id="log">memuat…</div>
 <div id="hasil"></div>
