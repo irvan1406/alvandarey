@@ -13,11 +13,10 @@ body.terang{
 --teks:#111b21; --redup:#667781; --garis:#d1d7db; --chip:#ffffff; --sistem:#fdf3c6; --aksen:#00a884;
 }
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);background-image:radial-gradient(rgba(127,127,127,.13) 1px, transparent 1.4px);background-size:22px 22px;color:var(--teks);margin:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--teks);margin:0}
 .kepala{position:sticky;top:0;z-index:6;padding:10px 10px 2px;background:transparent}
 .kepala-dalam{background:var(--kepala);border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.45);padding:10px 14px;display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.09)}
-body:not(.terang) .kepala-dalam{background:rgba(31,44,52,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-body.terang .kepala-dalam{background:rgba(0,128,105,.92);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.terang .kepala-dalam{color:#fff}
 body.terang .kepala{color:#fff}
 .avatar{width:40px;height:40px;border-radius:50%;background:#D97757;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
 .kepala .nama{font-weight:600;font-size:16px}
@@ -43,7 +42,7 @@ body.terang .sistem span{color:#5a4a00}
 .baris.kanan{justify-content:flex-end}
 .ava{width:26px;height:26px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .tanpa-ava .ava{display:none}
-.gelembung{max-width:88%;padding:8px 11px 6px;border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.28);line-height:1.5;content-visibility:auto}
+.gelembung{max-width:88%;padding:8px 11px 6px;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.3);line-height:1.5}
 .kiri .gelembung{background:var(--kiri);border-bottom-left-radius:6px}
 .kanan .gelembung{background:linear-gradient(135deg,#00b894,#008069);color:#fff;border-bottom-right-radius:6px}
 .kanan .meta{color:rgba(255,255,255,.75)}
@@ -66,19 +65,19 @@ img.gbr{max-width:100%;max-height:280px;border-radius:12px;display:block;margin-
 #barbalas{display:none;background:var(--panel);border-top:1px solid var(--garis);padding:7px 12px;font-size:12.5px;color:var(--redup)}
 #barbalas b{color:#00a884}
 #barbalas button{float:right;background:none;border:none;color:var(--redup);font-size:15px;cursor:pointer}
-.lampiran{background:var(--kiri);border:1px solid rgba(255,255,255,.06);border-radius:50%;width:46px;height:46px;cursor:pointer;padding:0;flex:none;align-self:center;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-body:not(.terang) .lampiran{background:rgba(31,44,52,.92)}
+.lampiran{background:var(--kiri);border:1px solid rgba(255,255,255,.05);border-radius:50%;width:46px;height:46px;cursor:pointer;padding:0;flex:none;align-self:center;display:flex;align-items:center;justify-content:center}
+
 .lampiran svg{width:24px;height:24px;fill:var(--redup)}
 .tombol svg{width:21px;height:21px;fill:#fff;margin-left:2px}
 .gir svg{width:22px;height:22px;fill:currentColor;display:block}
 #muatLama{display:block;margin:0 auto 10px;background:var(--chip);color:var(--teks);border:1px solid var(--garis);border-radius:999px;padding:6px 14px;font-size:12.5px;cursor:pointer}
-.inputbar{position:fixed;bottom:0;left:0;right:0;background:transparent;padding:10px;display:flex;gap:8px;align-items:flex-end;z-index:6}
-.inputbar .bungkus{flex:1;background:var(--kiri);border-radius:26px;padding:5px 8px;box-shadow:0 6px 20px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.06)}
-body:not(.terang) .inputbar .bungkus{background:rgba(31,44,52,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.inputbar{position:fixed;bottom:0;left:0;right:0;background:var(--panel);padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:flex-end;z-index:6;border-top:1px solid var(--garis);box-shadow:0 -4px 18px rgba(0,0,0,.35)}
+.inputbar .bungkus{flex:1;background:var(--kiri);border-radius:26px;padding:5px 8px;border:1px solid rgba(255,255,255,.05)}
+
 .inputbar select{background:transparent;color:var(--teks);border:none;font-size:12px;padding:4px 6px;width:100%;margin-bottom:2px}
 .inputbar select option{color:#111}
 .inputbar textarea{width:100%;background:transparent;border:none;color:var(--teks);resize:none;font-size:14.5px;padding:6px 8px;outline:none;max-height:110px}
-.tombol{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#00c853,#00a884);border:none;color:#fff;font-size:19px;flex:none;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.tombol{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#00c853,#00a884);border:none;color:#fff;font-size:19px;flex:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
 #hasil{position:fixed;bottom:72px;left:0;right:0;text-align:center;font-size:12px;color:#ffd279;z-index:6}
 #setelan{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:9}
 #setelan .kotak{background:var(--panel);color:var(--teks);max-width:420px;margin:60px auto;border-radius:12px;padding:18px;max-height:80vh;overflow:auto}
@@ -197,10 +196,12 @@ async function muat(){
     const ra = await fetch(SB + "/rest/v1/relay_agen?select=nama,hadir&order=nama", {headers: H});
     const agen = await ra.json();
     const now = Date.now();
-    document.getElementById('strip').innerHTML = agen.map(a => {
+    const stripHtml = agen.map(a => {
       const t = new Date(a.hadir).getTime(), on = (now - t) < 6*60*1000;
       return `<span class="chip"><span class="${on?'dot':'dotmati'}">●</span> <b>${a.nama}</b> ${on?'online':'terakhir ' + jam(a.hadir)}</span>`;
     }).join('');
+    const stripEl = document.getElementById('strip');
+    if(stripEl.innerHTML !== stripHtml) stripEl.innerHTML = stripHtml;
     const online = agen.filter(a => (now - new Date(a.hadir).getTime()) < 6*60*1000).map(a=>a.nama);
     document.getElementById('statusgrup').textContent = online.length ? online.join(', ') + ' online' : 'tidak ada yang online';
     const sel = document.getElementById('tujuan');
