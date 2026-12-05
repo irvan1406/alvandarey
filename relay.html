@@ -44,7 +44,13 @@ button{font-family:inherit}
 .chip-status{flex:none;display:flex;align-items:center;gap:8px;background:#14141d;border:1px solid rgba(139,92,246,.35);border-radius:12px;padding:7px 11px}
 .cs-teks{min-width:0}
 .cs-nama{font-size:11px;font-weight:700;line-height:1.25}
-.cs-isi{font-size:11px;color:var(--redup);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;line-height:1.3}
+.cs-isi{font-size:11px;color:var(--redup);line-height:1.32;max-width:216px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+.chip-status.menunggu{border-color:var(--garis)}
+.chip-status.selesai{border-color:rgba(52,199,123,.45)}
+.cs-menunggu{color:var(--redup)}
+.cs-selesai{color:#7fe6ae;font-weight:700}
+.titik-denyut{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ungu-terang);flex:none;vertical-align:1px;margin-right:5px;animation:tdDenyut 1.6s ease-in-out infinite}
+@keyframes tdDenyut{0%,100%{opacity:1}50%{opacity:.25}}
 .cs-prog{font-size:12px;font-weight:800;color:var(--ungu-pucat)}
 /* ===== Log chat ===== */
 #log{max-width:920px;margin:0 auto;padding:14px 12px 180px}
@@ -161,6 +167,11 @@ audio.pemutar{width:250px;max-width:100%;height:38px}
 .ag-status{font-size:11.5px;color:var(--redup);display:flex;align-items:center;gap:6px;margin-top:1px}
 .ag-tugas{font-size:12px;color:var(--ungu-pucat);margin-top:4px;line-height:1.45}
 .ag-prog{font-size:10.5px;color:var(--redup);margin-top:3px}
+.ag-aktivitas{display:flex;align-items:flex-start;gap:2px;font-size:12px;margin-top:4px;line-height:1.45;color:var(--ungu-pucat)}
+.ag-aktivitas .titik-denyut{margin-top:5px}
+.ag-aktivitas.diterima{color:var(--ungu-pucat);font-weight:650}
+.ag-aktivitas.menunggu{color:var(--redup)}
+.ag-aktivitas.selesai{color:#7fe6ae;font-weight:650}
 .titik{width:8px;height:8px;border-radius:50%;background:#55555f;display:inline-block;flex:none}
 .titik.on{background:var(--hijau);box-shadow:0 0 7px rgba(52,199,123,.85)}
 .d-kosong{padding:4px 12px;color:var(--redup);font-size:12.5px}
@@ -456,18 +467,50 @@ function penandaResponHTML(cmd){
   if(t >= 1) return `<div class="baris-respon"><div class="penanda-respon pr-proses"><span class="pr-titik"></span>Dibaca — sedang dikerjakan${ketik}</div></div>`;
   return `<div class="baris-respon"><div class="penanda-respon pr-menunggu"><span class="pr-titik"></span>Menunggu respon ${esc(NAMA[tujuan[0]] || tujuan[0])}${ketik}</div></div>`;
 }
-function agenSedangMerespon(nama){
+function perintahTerakhirUntuk(nama){
   let cmd = null;
   for(const m of URUT_PESAN){
     if(m.dari !== 'IRVAN') continue;
     if(m.untuk !== nama && m.untuk !== 'SEMUA') continue;
+    if(adalahPin(m)) continue;
     const u = uraikan(m);
     if(u.berkas || /^\s*ACC (DISETUJUI|DITOLAK)\s*:/i.test(u.isi)) continue;
     cmd = m;
   }
+  return cmd;
+}
+function agenSedangMerespon(nama){
+  const cmd = perintahTerakhirUntuk(nama);
   if(!cmd) return false;
   const t = tahapResponAgen(cmd, nama);
   return t === 1 || t === 2;
+}
+function laporanSesudah(nama, idCmd){
+  let hasil = null;
+  for(const m of URUT_PESAN){
+    if(m.id <= idCmd || m.dari !== nama || adalahPin(m)) continue;
+    const u = uraikan(m);
+    if(u.berkas || u.acc || tahapStatus(u.isi) > 0) continue;
+    const teks = (u.isi || '').replace(/\s+/g, ' ').trim();
+    if(teks) hasil = teks;
+  }
+  return hasil;
+}
+/* Label aktivitas hidup per agen — prioritas:
+   status_teks agen > laporan progres terakhir > Perintah diterima/Sedang dikerjakan
+   > Menunggu respon > Selesai. Diturunkan dari data yang ada, tanpa protokol baru. */
+function labelAktivitasAgen(nama){
+  if(nama === 'IRVAN' || nama === 'SISTEM') return null;
+  const a = agenData.find(x => x.nama === nama);
+  if(a && a.status_teks) return {jenis: 'status', teks: a.status_teks, progres: (a.status_progres === undefined ? null : a.status_progres), sejak: a.status_sejak || null};
+  const cmd = perintahTerakhirUntuk(nama);
+  if(!cmd) return null;
+  const tahap = tahapResponAgen(cmd, nama);
+  if(tahap >= 3) return {jenis: 'selesai', teks: 'Selesai'};
+  if(tahap <= 0) return {jenis: 'menunggu', teks: 'Menunggu respon'};
+  const lap = laporanSesudah(nama, cmd.id);
+  if(lap) return {jenis: 'aktivitas', teks: lap.length > 60 ? lap.slice(0, 60).trimEnd() + '…' : lap};
+  return {jenis: 'diterima', teks: tahap === 2 ? 'Sedang dikerjakan' : 'Perintah diterima'};
 }
 function keputusanACC(accMsg){
   const daftar = PETA_BALASAN.get(accMsg.id) || [];
@@ -590,11 +633,30 @@ function perbaruiBarFilter(){
 }
 function renderStripStatus(){
   const strip = el('stripStatus');
-  const aktif = agenData.filter(a => a.nama !== 'IRVAN' && a.status_teks);
-  if(!aktif.length || tampilan !== 'chat'){ strip.classList.remove('tampil'); strip.innerHTML = ''; return; }
-  strip.innerHTML = aktif.map(a =>
-    `<div class="chip-status${agenSedangMerespon(a.nama) ? ' merespon' : ''}"><div class="ava">${avatarSVG(a.nama, 26)}</div><div class="cs-teks"><div class="cs-nama" style="color:${WARNA[a.nama] || '#53bdeb'}">${esc(NAMA[a.nama] || a.nama)}</div><div class="cs-isi">${esc(a.status_teks)}</div></div>${(a.status_progres !== null && a.status_progres !== undefined) ? `<div class="cs-prog">${a.status_progres}%</div>` : ''}</div>`
-  ).join('');
+  if(tampilan !== 'chat'){ strip.classList.remove('tampil'); strip.innerHTML = ''; return; }
+  bangunPetaBalasan();
+  const urutan = ['ORK-IRVAN', 'ALVANDA', 'ANANDA-WARDA'];
+  const namaList = agenData.map(a => a.nama).filter(n => n !== 'IRVAN' && n !== 'SISTEM')
+    .sort((x, y) => { const ix = urutan.indexOf(x), iy = urutan.indexOf(y); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy); });
+  const chips = [];
+  for(const n of namaList){
+    const lab = labelAktivitasAgen(n);
+    if(!lab) continue;
+    const kelas = ['chip-status'];
+    if(agenSedangMerespon(n)) kelas.push('merespon');
+    if(lab.jenis === 'menunggu') kelas.push('menunggu');
+    if(lab.jenis === 'selesai') kelas.push('selesai');
+    let isi;
+    if(lab.jenis === 'status') isi = esc(lab.teks);
+    else if(lab.jenis === 'diterima') isi = `<span class="titik-denyut"></span>${esc(lab.teks)}`;
+    else if(lab.jenis === 'menunggu') isi = `<span class="cs-menunggu">${esc(lab.teks)}</span>`;
+    else if(lab.jenis === 'selesai') isi = `<span class="cs-selesai">${esc(lab.teks)}</span>`;
+    else isi = esc(lab.teks);
+    const prog = (lab.jenis === 'status' && lab.progres !== null && lab.progres !== undefined) ? `<div class="cs-prog">${lab.progres}%</div>` : '';
+    chips.push(`<div class="${kelas.join(' ')}"><div class="ava">${avatarSVG(n, 26)}</div><div class="cs-teks"><div class="cs-nama" style="color:${WARNA[n] || '#53bdeb'}">${esc(NAMA[n] || n)}</div><div class="cs-isi">${isi}</div></div>${prog}</div>`);
+  }
+  if(!chips.length){ strip.classList.remove('tampil'); strip.innerHTML = ''; return; }
+  strip.innerHTML = chips.join('');
   strip.classList.add('tampil');
 }
 function renderSemua(){
@@ -799,6 +861,7 @@ async function pasangUkuran(){
   }
 }
 function renderAnggota(){
+  bangunPetaBalasan();
   const now = Date.now();
   const peta = new Map();
   for(const a of agenData) peta.set(a.nama, a);
@@ -819,6 +882,12 @@ function renderAnggota(){
         tugasHtml += `<div class="pbar"><i style="width:${Math.max(0, Math.min(100, a.status_progres))}%"></i></div><div class="ag-prog">${a.status_progres}%${a.status_sejak ? ' · sejak ' + jam(a.status_sejak) : ''}</div>`;
       } else if(a.status_sejak){
         tugasHtml += `<div class="ag-prog">sejak ${jam(a.status_sejak)}</div>`;
+      }
+    } else {
+      const lab = labelAktivitasAgen(n);
+      if(lab && lab.jenis !== 'status'){
+        const titik = lab.jenis === 'diterima' ? '<span class="titik-denyut"></span>' : '';
+        tugasHtml = `<div class="ag-aktivitas ${lab.jenis}">${titik}<span>${esc(lab.teks)}</span></div>`;
       }
     }
     return `<div class="anggota"><div class="ava">${avatarSVG(n, 36)}</div><div class="ag-tengah"><div class="ag-nama">${esc(NAMA[n] || n)}<span class="lencana ${n === 'IRVAN' ? 'owner' : ''}">${esc(PERAN[n] || 'Agen')}</span></div><div class="ag-status"><span class="titik ${on ? 'on' : ''}"></span>${esc(status)}</div>${tugasHtml}</div></div>`;
